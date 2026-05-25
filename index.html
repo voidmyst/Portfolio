@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashi | Front-End Designer Portfolio</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Explore Yashi's fluid, interactive front-end portfolio. Next-generation luxury web designs, cinematic visuals, and premium digital universes.">
+    <meta name="keywords" content="Yashi, Portfolio, Front-End Designer, UI/UX, Creative Developer, Space Grotesk, Syne Design">
+    
+    <!-- Fonts: Syne (Luxury/curved headings), Space Grotesk (Futuristic tech details), Outfit (Airy body text) -->
+    <!-- Fonts: Clash Display, Satoshi, Syne, Space Grotesk, Outfit, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;600&family=Outfit:wght@200;300;400;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="cyber-universe">
+    <!-- Ambient Canvas & Overlays -->
+    <canvas id="ambient-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="cyber-noise"></div>
+    <div class="mouse-glow" id="mouse-glow"></div>
+    <div class="custom-cursor" id="custom-cursor"></div>
+    
+    <!-- Ambient Floating Words in Background (Drifting Parallax) -->
+    <div class="bg-floating-container">
+        <div class="bg-floating-text" data-speed="1.4" data-direction="left" style="top: 12%; font-size: 9vw;">CREATIVE</div>
+        <div class="bg-floating-text" data-speed="0.7" data-direction="right" style="top: 32%; font-size: 11vw;">YASHI</div>
+        <div class="bg-floating-text" data-speed="1.6" data-direction="left" style="top: 52%; font-size: 8vw;">DEVELOPER</div>
+        <div class="bg-floating-text" data-speed="0.6" data-direction="right" style="top: 72%; font-size: 10vw;">FUTURE</div>
+        <div class="bg-floating-text" data-speed="1.2" data-direction="left" style="top: 88%; font-size: 9vw;">CINEMATIC</div>
+    </div>
+
+    <!-- Ultra Premium Cinematic Loader -->
+    <div class="yashi-loader" id="yashi-loader">
+        <div class="loader-content">
+            <h1 class="loader-title">
+                <span class="loader-letter">Y</span>
+                <span class="loader-letter">A</span>
+                <span class="loader-letter">S</span>
+                <span class="loader-letter">H</span>
+                <span class="loader-letter">I</span>
+            </h1>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Glass Navbar (Pill Shape with soft corners) -->
+    <nav class="glass-nav" id="main-nav">
+        <div class="nav-container">
+            <a href="#home" class="logo-link">
+                <div class="logo-box">
+                    <img src="yashi_signature_1779712103394.png" alt="Yashi Signature" class="logo-signature" style="height:48px; width:auto;" />
+                    <span class="logo-decor"></span>
+                </div>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link-item"><span class="cyber-num">01.</span> About</a></li>
+                <li><a href="#skills" class="nav-link-item"><span class="cyber-num">02.</span> Skills</a></li>
+                <li><a href="#projects" class="nav-link-item"><span class="cyber-num">03.</span> Work</a></li>
+                <li><a href="#contact" class="nav-link-item"><span class="cyber-num">04.</span> Connect</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                    <div class="theme-btn-glow"></div>
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#contact" class="btn-nav-talk">
+                    <span class="btn-nav-text">LET'S TALK</span>
+                    <span class="btn-nav-glow"></span>
+                </a>
+            </div>
+
+            <button class="hamburger" aria-label="Toggle Navigation Menu">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Side Deck Menu -->
+    <div class="mobile-deck-menu" id="mobile-menu">
+        <div class="deck-overlay"></div>
+        <div class="deck-content">
+            <div class="deck-header">
+                <span class="deck-title">MENU INTERFACE</span>
+                <div class="deck-line"></div>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="#home"><span class="menu-num">I.</span> HOME</a></li>
+                <li><a href="#about"><span class="menu-num">II.</span> ABOUT ME</a></li>
+                <li><a href="#skills"><span class="menu-num">III.</span> EXPERTISE</a></li>
+                <li><a href="#projects"><span class="menu-num">IV.</span> PROJECTS</a></li>
+                <li><a href="#contact"><span class="menu-num">V.</span> GET IN TOUCH</a></li>
+            </ul>
+            <div class="deck-footer">
+                <div class="social-links-deck">
+                    <a href="https://www.linkedin.com/in/yashi-datascience/" target="_blank" aria-label="LinkedIn" class="footer-icon-btn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/voidmyst" target="_blank" aria-label="GitHub" class="footer-icon-btn"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/yashiplayzzz/" target="_blank" aria-label="Instagram" class="footer-icon-btn"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="deck-system-status">SYS STAT: ACTIVE</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- Hero Section -->
+            <section id="home" class="hero-section">
+                <div class="hero-bg-lights">
+                    <div class="hero-light-orb light-orb-1"></div>
+                    <div class="hero-light-orb light-orb-2"></div>
+                </div>
+
+                <div class="hero-container">
+                    <div class="hero-text-content">
+                        <div class="hero-greeting-wrapper">
+                            <span class="cyber-tag">AESTHETIC MODULE</span>
+                            <div class="hero-greeting">Hello, I am</div>
+                        </div>
+
+                        <!-- Fluid, Curved Luxury Title -->
+                        <h1 class="hero-name text-glitch-hover" data-text="Yashi.">Yashi</h1>
+                        
+                        <h2 class="hero-title text-scrambler" data-scramble="Creative Front-End Designer">Creative Front-End Designer</h2>
+                        
+                        <p class="hero-desc">
+                            I craft high-end, immersive, and highly interactive digital universes. Bridging the gap between aesthetics and clean engineering.
+                        </p>
+
+                        <div class="hero-cta-group">
+                            <a href="#projects" class="btn-cyber btn-glow magnetic-btn">
+                                <span class="btn-text">EXPLORE ARCHIVES</span>
+                                <span class="btn-glow-span"></span>
+                            </a>
+                            <div class="social-links-hero">
+                                <a href="https://www.linkedin.com/in/yashi-datascience/" target="_blank" class="social-icon-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="https://github.com/voidmystw" target="_blank" class="social-icon-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                <a href="https://www.instagram.com/yashiplayzzz/" target="_blank" class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Interactive Portrait Hologram - Capsule/Curved glass layout -->
+                    <div class="hero-visual-wrapper">
+                        <div class="hologram-rig" id="hologram-rig">
+                            <div class="holo-grid-plane"></div>
+                            <div class="holo-ring holo-ring-1"></div>
+                            <div class="holo-ring holo-ring-2"></div>
+                            <div class="holo-scan-beam"></div>
+                            <div class="glass-card portrait-card tilt-element">
+                                <div class="glass-card-shine"></div>
+                                <div class="portrait-container">
+                                    <div class="portrait-glitch-layer"></div>
+                                    <img src="./coding_girl.png" alt="Yashi coding illustration" class="hero-portrait-image">
+                                    <div class="cyber-lens"></div>
+                                </div>
+                                <div class="portrait-card-decor">
+                                    <span class="deco-dot"></span>
+                                    <span class="deco-spec">SEC-ID // 7CDF8F28</span>
+                                    <span class="deco-corner"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cinematic Scroll Indicator -->
+                <div class="scroll-indicator-wrap">
+                    <div class="scroll-mouse">
+                        <div class="scroll-wheel"></div>
+                    </div>
+                    <span class="scroll-text">DRAG / SCROLL TO INITIATE SEQUENCE</span>
+                </div>
+            </section>
+
+            <!-- Blended Gradient Transition 1 -->
+            <div class="section-blend-gradient transition-1"></div>
+
+            <!-- About Section (Cyber Terminal & Data Deck with soft rounded curves) -->
+            <section id="about" class="about-section scroll-section-trigger">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-subtitle">SYS // DATA_ACCESS</span>
+                        <h2 class="section-title text-scrambler" data-scramble="ABOUT ME">ABOUT ME<span class="accent-dot">.</span></h2>
+                    </div>
+
+                    <div class="about-grid">
+                        <!-- About Bio Curved Glass Card -->
+                        <div class="about-bio-wrapper">
+                            <div class="cyber-terminal-card glass-panel tilt-element">
+                                <div class="terminal-head">
+                                    <span class="terminal-dot red"></span>
+                                    <span class="terminal-dot yellow"></span>
+                                    <span class="terminal-dot green"></span>
+                                    <span class="terminal-title">PROFILE_DECK.sh</span>
+                                </div>
+                                <div class="terminal-body-desc">
+                                    <p class="cyber-lead-text">
+                                        I'm a Front-End Designer with a keen eye for modern aesthetics and a deep love for creating interactive, fluid user experiences.
+                                    </p>
+                                    <p class="cyber-sub-text">
+                                        My journey bridges the gap between design and engineering. I don't just write functional code; I compose premium visual structures that make the web feel alive and responsive.
+                                    </p>
+                                    <p class="cyber-sub-text">
+                                        When I'm not coding, I'm analyzing luxury interface design styles, experimenting with custom canvas particles, and establishing clean user flows.
+                                    </p>
+
+                                    <!-- Asymmetric Stat Counters -->
+                                    <div class="stats-deck">
+                                        <div class="stat-card glass-panel-inner capsule-card">
+                                            <div class="stat-num-wrapper">
+                                                <span class="stat-num">FRESH</span>
+                                                <span class="stat-accent">TALENT</span>
+                                            </div>
+                                            <div class="stat-label">EXPERIENCE</div>
+                                        </div>
+                                        <div class="stat-card glass-panel-inner capsule-card">
+                                            <div class="stat-num-wrapper">
+                                                <span class="stat-num counter-element" data-target="4">0</span>
+                                                <span class="stat-accent">+</span>
+                                            </div>
+                                            <div class="stat-label">PROJECTS</div>
+                                        </div>
+                                        <div class="stat-card glass-panel-inner capsule-card">
+                                            <div class="stat-num-wrapper">
+                                                <span class="stat-num counter-element" data-target="10">0</span>
+                                                <span class="stat-accent">cups</span>
+                                            </div>
+                                            <div class="stat-label">COFFEE CONSUMED</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Interactive Script Window with soft corners -->
+                        <div class="about-visual-wrapper">
+                            <div class="cyber-code-card glass-panel tilt-element">
+                                <div class="terminal-head">
+                                    <div class="tab active"><i class="fa-solid fa-code"></i> yashi.js</div>
+                                    <div class="tab"><i class="fa-solid fa-gear"></i> sys_config.json</div>
+                                </div>
+                                <div class="code-editor-body">
+                                    <pre class="code-line-numbers">
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+                                    </pre>
+                                    <code class="code-content" id="typewriter-code">
+                                        <!-- Will load dynamically via script.js typing animation -->
+                                    </code>
+                                </div>
+                                <div class="card-footer-metrics">
+                                    <span>UTF-8</span>
+                                    <span>JavaScript</span>
+                                    <span>Line 10, Col 32</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blended Gradient Transition 2 -->
+            <div class="section-blend-gradient transition-2"></div>
+
+            <!-- Skills Section (Expertise Nodes & Holograms) -->
+            <section id="skills" class="skills-section scroll-section-trigger">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="section-subtitle text-center">CAPABILITIES // MATRIX</span>
+                        <h2 class="section-title text-center text-scrambler" data-scramble="MY EXPERTISE">MY EXPERTISE<span class="accent-dot">.</span></h2>
+                    </div>
+
+                    <div class="skills-grid">
+                        <!-- Skill 1 -->
+                        <div class="skill-card glass-panel-hover tilt-element" data-glow-color="#8b5cf6">
+                            <div class="skill-icon-wrap">
+                                <i class="fab fa-html5 skill-icon"></i>
+                                <div class="skill-icon-bg"></div>
+                            </div>
+                            <h3 class="skill-card-title">HTML5 / CSS3</h3>
+                            <p class="skill-card-desc">
+                                Structural grids, modern styling matrices (Flexbox/Grid), custom responsive layouts, and performance optimization.
+                            </p>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill" style="width: 95%;"></div>
+                            </div>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+
+                        <!-- Skill 2 -->
+                        <div class="skill-card glass-panel-hover tilt-element" data-glow-color="#3b82f6">
+                            <div class="skill-icon-wrap">
+                                <i class="fab fa-js skill-icon"></i>
+                                <div class="skill-icon-bg"></div>
+                            </div>
+                            <h3 class="skill-card-title">JAVASCRIPT</h3>
+                            <p class="skill-card-desc">
+                                Advanced interactive interfaces, asynchronous data decks, ES6+ modular layouts, and dynamic DOM routing systems.
+                            </p>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill" style="width: 90%;"></div>
+                            </div>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+
+                        <!-- Skill 3 -->
+                        <div class="skill-card glass-panel-hover tilt-element" data-glow-color="#ec4899">
+                            <div class="skill-icon-wrap">
+                                <i class="fas fa-paint-brush skill-icon"></i>
+                                <div class="skill-icon-bg"></div>
+                            </div>
+                            <h3 class="skill-card-title">UI/UX DESIGN</h3>
+                            <p class="skill-card-desc">
+                                Luxury layout paradigms, wireframing workflows inside Figma, brand strategy mapping, and aesthetic color balancing.
+                            </p>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill" style="width: 85%;"></div>
+                            </div>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+
+                        <!-- Skill 4 -->
+                        <div class="skill-card glass-panel-hover tilt-element" data-glow-color="#10b981">
+                            <div class="skill-icon-wrap">
+                                <i class="fas fa-magic skill-icon"></i>
+                                <div class="skill-icon-bg"></div>
+                            </div>
+                            <h3 class="skill-card-title">ANIMATION SYSTEMS</h3>
+                            <p class="skill-card-desc">
+                                Fluid, high-framerate dynamic animations utilizing GSAP, Lenis momentum flows, custom canvas particles, and CSS vectors.
+                            </p>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill" style="width: 92%;"></div>
+                            </div>
+                            <span class="skill-percentage">92%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blended Gradient Transition 3 -->
+            <div class="section-blend-gradient transition-3"></div>
+
+            <!-- Projects Section (Selected Work Showcases) -->
+            <section id="projects" class="projects-section scroll-section-trigger">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-subtitle">VAULT // REPOSITORY</span>
+                        <h2 class="section-title text-scrambler" data-scramble="SELECTED WORK">SELECTED WORK<span class="accent-dot">.</span></h2>
+                    </div>
+
+                    <!-- Asymmetric staggered project layout, breaking standard box structures -->
+                    <div class="project-matrix-asymmetric">
+                        <!-- Project 1 -->
+                        <div class="project-card-v3 glass-panel tilt-element delay-1">
+                            <div class="project-preview-wrap">
+                                <div class="project-preview-overlay"></div>
+                                <div class="project-preview-scanner"></div>
+                                <i class="fas fa-laptop-code project-preview-fallback"></i>
+                                <span class="project-frame-tag">SYS-A // FASHION</span>
+                            </div>
+                            <div class="project-details-v3">
+                                <div class="project-meta-v3">
+                                    <span class="proj-id">#001</span>
+                                    <div class="project-tags-v3">
+                                        <span class="tag-v3">UI/UX</span>
+                                        <span class="tag-v3">ANIMATIONS</span>
+                                    </div>
+                                </div>
+                                <h3 class="project-title-v3">E-Commerce Experience</h3>
+                                <p class="project-desc-v3">
+                                    An elegant, motion-driven luxury brand presentation deck. Leverages fluid WebGL transforms and organic grids.
+                                </p>
+                                <a href="#" class="project-link-v3">
+                                    <span>OPEN ARCHIVE</span>
+                                    <i class="fas fa-arrow-right-long"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="project-card-v3 glass-panel tilt-element delay-2">
+                            <div class="project-preview-wrap">
+                                <div class="project-preview-overlay"></div>
+                                <div class="project-preview-scanner"></div>
+                                <i class="fas fa-mobile-alt project-preview-fallback"></i>
+                                <span class="project-frame-tag">SYS-B // ANALYTICS</span>
+                            </div>
+                            <div class="project-details-v3">
+                                <div class="project-meta-v3">
+                                    <span class="proj-id">#002</span>
+                                    <div class="project-tags-v3">
+                                        <span class="tag-v3">WEB APP</span>
+                                        <span class="tag-v3">JS MATRIX</span>
+                                    </div>
+                                </div>
+                                <h3 class="project-title-v3">Dashboard Interface</h3>
+                                <p class="project-desc-v3">
+                                    A dark neon system metrics cockpit. Shows glass reflection sweeps, interactive charts, and real-time socket logging.
+                                </p>
+                                <a href="#" class="project-link-v3">
+                                    <span>OPEN ARCHIVE</span>
+                                    <i class="fas fa-arrow-right-long"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="project-card-v3 glass-panel tilt-element delay-3">
+                            <div class="project-preview-wrap">
+                                <div class="project-preview-overlay"></div>
+                                <div class="project-preview-scanner"></div>
+                                <i class="fas fa-palette project-preview-fallback"></i>
+                                <span class="project-frame-tag">SYS-C // LIBRARIES</span>
+                            </div>
+                            <div class="project-details-v3">
+                                <div class="project-meta-v3">
+                                    <span class="proj-id">#003</span>
+                                    <div class="project-tags-v3">
+                                        <span class="tag-v3">DESIGN SYSTEM</span>
+                                    </div>
+                                </div>
+                                <h3 class="project-title-v3">Neon Component Library</h3>
+                                <p class="project-desc-v3">
+                                    Reusable modular CSS classes designed for high-end dark cyberpunk layouts, combining glitched hover effects and glows.
+                                </p>
+                                <a href="#" class="project-link-v3">
+                                    <span>OPEN ARCHIVE</span>
+                                    <i class="fas fa-arrow-right-long"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 4 -->
+                        <div class="project-card-v3 glass-panel tilt-element delay-4">
+                            <div class="project-preview-wrap">
+                                <div class="project-preview-overlay"></div>
+                                <div class="project-preview-scanner"></div>
+                                <i class="fas fa-vr-cardboard project-preview-fallback"></i>
+                                <span class="project-frame-tag">SYS-D // HOLOGRAPHS</span>
+                            </div>
+                            <div class="project-details-v3">
+                                <div class="project-meta-v3">
+                                    <span class="proj-id">#004</span>
+                                    <div class="project-tags-v3">
+                                        <span class="tag-v3">GLITCH UI</span>
+                                        <span class="tag-v3">INTERACTIVE</span>
+                                    </div>
+                                </div>
+                                <h3 class="project-title-v3">Cybernetic Interface</h3>
+                                <p class="project-desc-v3">
+                                    An experimental, high-fidelity HUD canvas showing real-time pointer interactions, neon widgets, and terminal prompts.
+                                </p>
+                                <a href="#" class="project-link-v3">
+                                    <span>OPEN ARCHIVE</span>
+                                    <i class="fas fa-arrow-right-long"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blended Gradient Transition 4 -->
+            <div class="section-blend-gradient transition-4"></div>
+
+            <!-- Contact Section (Connection Deck - Organic Pill Card Layout) -->
+            <section id="contact" class="contact-section scroll-section-trigger">
+                <div class="container">
+                    <div class="contact-card-wrapper glass-panel tilt-element">
+                        <div class="contact-card-glow"></div>
+                        <div class="grid-card-decor-top">
+                            <span class="contact-signal-dot"></span>
+                            <span class="contact-status-line">PORT // ESTABLISHING HANDSHAKE...</span>
+                        </div>
+
+                        <h2 class="section-title text-center text-scrambler" data-scramble="LET'S CREATE TOGETHER">LET'S CREATE TOGETHER<span class="accent-dot">.</span></h2>
+                        <p class="text-center contact-subtitle">
+                            Drop a diagnostic transmission below or connect via neural paths.
+                        </p>
+
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group-v2">
+                                    <input type="text" id="name" required placeholder=" ">
+                                    <label for="name">TRANSMITTER NAME</label>
+                                    <span class="input-line"></span>
+                                </div>
+                                <div class="form-group-v2">
+                                    <input type="email" id="email" required placeholder=" ">
+                                    <label for="email">RETRIEVAL ADDRESS (EMAIL)</label>
+                                    <span class="input-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-group-v2 full-width">
+                                <textarea id="message" required placeholder=" " rows="5"></textarea>
+                                <label for="message">TRANSMISSION CONTENT</label>
+                                <span class="input-line"></span>
+                            </div>
+                            <button type="submit" class="btn-send-cyber" id="send-btn">
+                                <span class="btn-send-inner">
+                                    <span class="btn-send-text">INITIATE SEND</span>
+                                    <i class="fas fa-paper-plane send-plane-icon"></i>
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer (System Terminus with curves) -->
+            <footer class="cyber-footer">
+                <div class="container footer-grid">
+                    <div class="footer-brand-section">
+        <img src="yashi_signature_1779712103394.png" alt="Yashi Signature" class="footer-logo-img" />
+                        <p class="footer-motto">ESTABLISHING PREMIUM FRONT-END REDUNDANCIES</p>
+                    </div>
+                    <div class="footer-socials">
+                        <a href="https://www.linkedin.com/in/yashi-datascience/" target="_blank" aria-label="LinkedIn" class="footer-icon-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/voidmyst" target="_blank" aria-label="GitHub" class="footer-icon-btn"><i class="fab fa-github"></i></a>
+                        <a href="https://www.instagram.com/yashiplayzzz/" target="_blank" aria-label="Instagram" class="footer-icon-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="footer-sys-info">
+                        <p>&copy; 2026 YASHI. ALL CODE SYSTEMS STABLE.</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- AI Cyber Assistant Toggle and Interface (Pill/Organic shape) -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle-v2 glass-panel" id="chatbotToggle" aria-label="Open AI Deck">
+            <div class="chatbot-toggle-pulse"></div>
+            <i class="fas fa-microchip chatbot-btn-icon"></i>
+            <span class="chatbot-toggle-text">SYS_DECK</span>
+        </button>
+
+        <div class="chatbot-window-v2 glass-panel" id="chatbotWindow">
+            <div class="chatbot-header-v2">
+                <div class="chatbot-title-group">
+                    <div class="bot-avatar-v2">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4 class="bot-name">YS_DECK // ASSISTANT</h4>
+                        <div class="bot-status">
+                            <span class="bot-status-dot"></span>
+                            <small>ONLINE // SYSTEM ACTIVE</small>
+                        </div>
+                    </div>
+                </div>
+                <button class="chatbot-close-v2" id="chatbotClose"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages-v2" id="chatbotMessages">
+                <div class="message bot-message">
+                    Hi! I'm Yashi's digital twin deck assistant. Input queries about her skill nodes, project logs, or system specs.
+                </div>
+            </div>
+
+            <!-- Voice wave thinking overlay -->
+            <div class="chatbot-visual-deck" id="chatbotVisualDeck">
+                <div class="audio-wave">
+                    <span class="wave-bar bar-1"></span>
+                    <span class="wave-bar bar-2"></span>
+                    <span class="wave-bar bar-3"></span>
+                    <span class="wave-bar bar-4"></span>
+                    <span class="wave-bar bar-5"></span>
+                </div>
+                <span class="visual-deck-label">SYNTHESIZING...</span>
+            </div>
+
+            <!-- Predefined query chips (Capsule shapes) -->
+            <div class="chatbot-chips" id="chatbotChips">
+                <button class="chip-btn" data-query="skills">Expertise Nodes</button>
+                <button class="chip-btn" data-query="experience">Experience Log</button>
+                <button class="chip-btn" data-query="philosophy">Philosophy</button>
+                <button class="chip-btn" data-query="contact">Terminal Reach</button>
+            </div>
+
+            <div class="chatbot-input-v2">
+                <input type="text" id="chatbotInput" placeholder="Enter deck queries..." aria-label="Message chatbot">
+                <button id="chatbotSend" aria-label="Send Query"><i class="fas fa-arrow-up"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts via CDN for Immersive Animations -->
+    <!-- GSAP for core transitions and camera-like zoom scrolling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lenis for smooth inertia momentum scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.27/dist/lenis.min.js"></script>
+    
+    <!-- Custom scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
